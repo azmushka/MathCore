@@ -1,0 +1,74 @@
+{% extends "trainer/base.html" %}
+{% block title %}Тренировка — Уровень {{ level }}{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<div class="train-screen">
+    <div class="train-header">
+        <h2 class="task-number">Номер <span id="task-number">1</span></h2>
+        <button class="close-btn" id="close-btn" onclick="showExitModal()">×</button>
+    </div>
+    
+    {{ tasks|json_script:"tasks-data" }}
+    <div class="train-content" data-level="{{ level }}" data-total="{{ task_count }}">
+        <div class="question-section">
+            <p class="question-prompt">Сколько будет</p>
+            <div class="expression-large" id="expression"></div>
+        </div>
+        
+        <div class="answer-options" id="answer-options">
+            <div class="answer-card" data-option="A">
+                <span class="option-label">A</span>
+                <span class="option-value" id="option-a"></span>
+            </div>
+            <div class="answer-card" data-option="B">
+                <span class="option-label">B</span>
+                <span class="option-value" id="option-b"></span>
+            </div>
+            <div class="answer-card" data-option="C">
+                <span class="option-label">C</span>
+                <span class="option-value" id="option-c"></span>
+            </div>
+        </div>
+        
+        <div class="feedback" id="feedback"></div>
+    </div>
+    
+    <div class="train-footer">
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+            <span class="progress-text" id="progress-text">1/{{ task_count }}</span>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно подтверждения выхода -->
+<div id="exit-modal" class="modal hidden" onclick="if(event.target === this) closeExitModal();">
+    <div class="modal-content" onclick="event.stopPropagation();">
+        <p class="modal-question">Вы действительно хотите выйти?</p>
+        <div class="modal-buttons">
+            <button class="modal-btn yes-btn" onclick="confirmExit()">Да</button>
+            <button class="modal-btn no-btn" onclick="closeExitModal()">Нет</button>
+        </div>
+    </div>
+</div>
+
+<form id="result-form" method="post" action="{% url 'result' %}" class="hidden">
+    {% csrf_token %}
+    <input type="hidden" name="result_payload" id="result-payload">
+</form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const content = document.querySelector(".train-content");
+        if (!content) return;
+        const tasksEl = document.getElementById("tasks-data");
+        const tasks = tasksEl ? JSON.parse(tasksEl.textContent) : [];
+        const level = Number(content.dataset.level);
+        const total = Number(content.dataset.total);
+        console.log("Initializing trainer:", { tasks, level, total });
+        initTrainerPage({ tasks, level, total });
+    });
+</script>
+{% endblock %}

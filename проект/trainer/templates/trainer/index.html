@@ -1,0 +1,45 @@
+{% extends "trainer/base.html" %}
+{% block title %}Тренажёр устного счёта{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Тренажёр устного счёта</h1>
+        <p class="lead">Четыре уровня сложности, быстрые задания и наглядный прогресс.</p>
+        <div class="hero-actions">
+            <a class="btn primary" href="{% url 'level_detail' 1 %}">Начать</a>
+        </div>
+    </div>
+</section>
+
+<section id="levels" class="card-grid">
+    {% for item in levels_data %}
+    {% with num=item.num info=item.info best=item.best %}
+    <div class="card">
+        <div class="card-header">
+            <p class="badge subtle">Уровень {{ num }}</p>
+            <h3>{{ info.title }}</h3>
+            <p class="muted">{{ info.subtitle }}</p>
+        </div>
+        <div class="card-body">
+            {% if best %}
+                <p class="muted">Лучший результат:</p>
+                <p class="stat">Точность {{ best.accuracy }}%, {{ best.correct }}/{{ best.total }}</p>
+            {% else %}
+                <p class="muted">Пока нет результатов</p>
+            {% endif %}
+        </div>
+        <div class="card-footer">
+            <a class="btn secondary" href="{% url 'level_detail' num %}">Перейти</a>
+        </div>
+    </div>
+    {% endwith %}
+    {% endfor %}
+</section>
+
+<section id="about" class="quote-section">
+    <div class="quote-content">
+        <p class="quote-text">«Математика — это язык, на котором написана книга природы»</p>
+        <p class="quote-author">— Галилео Галилей</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "trainer/base.html" %}
+{% block title %}{{ info.title }}{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="badge subtle">Уровень {{ level }}</p>
+    <h1>{{ info.title }}</h1>
+    <p class="lead">{{ info.subtitle }}</p>
+</section>
+
+<section class="panel">
+    <h3>Как это работает</h3>
+    <ol class="steps">
+        <li>Нажмите «Начать», чтобы получить 10 заданий.</li>
+        <li>Вводите ответы цифрами и жмите Enter или кнопку.</li>
+        <li>После последнего задания увидите точность и время.</li>
+    </ol>
+    <div class="actions">
+        <a class="btn primary" href="{% url 'train' level %}">Начать тренировку</a>
+        <a class="btn ghost" href="{% url 'index' %}">Другой уровень</a>
+    </div>
+</section>
+{% endblock %}

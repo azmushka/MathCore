@@ -1,0 +1,53 @@
+{% extends "trainer/base.html" %}
+{% block title %}Результат{% endblock %}
+{% block content %}
+<section class="page-heading">
+    <p class="badge subtle">Результат</p>
+    <h1>{{ level_info.title }}</h1>
+    <p class="lead">{{ level_info.subtitle }}</p>
+</section>
+
+<section class="panel">
+    <div class="stats-row">
+        <div class="stat-card">
+            <p class="muted">Правильных</p>
+            <p class="stat">{{ result.correct }} из {{ result.total }}</p>
+        </div>
+        <div class="stat-card">
+            <p class="muted">Точность</p>
+            <p class="stat">{{ result.accuracy }}%</p>
+        </div>
+        <div class="stat-card">
+            <p class="muted">Время</p>
+            <p class="stat">{{ result.total_time }} с</p>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a class="btn primary" href="{% url 'train' result.level %}">Ещё раз</a>
+        <a class="btn ghost" href="{% url 'index' %}">Другой уровень</a>
+    </div>
+
+    <div class="details">
+        <h3>Детали попытки</h3>
+        <div class="table">
+            <div class="table-head">
+                <span>#</span>
+                <span>Пример</span>
+                <span>Ваш ответ</span>
+                <span>Верно</span>
+                <span>Время</span>
+            </div>
+            {% for item in result.details %}
+            <div class="table-row {% if item.correct %}row-ok{% else %}row-bad{% endif %}">
+                <span>{{ forloop.counter }}</span>
+                <span>{{ item.expression }}</span>
+                <span>{{ item.user_answer }}</span>
+                <span>{% if item.correct %}✔{% else %}✖{% endif %}</span>
+                <span>{{ item.time }} с</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
